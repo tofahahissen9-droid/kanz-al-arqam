@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كنز الأرقام – أبطال الحساب</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:#2e9e5b;--y:#ffc83d;--o:#ff8a3d;--b:#3b9be8;--p:#a56ce0;--r:#ef5b5b;--ink:#2b3a4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);background:linear-gradient(#cdeeff,#fff4c9 60%,#ffd98a);background-attachment:fixed;overflow-x:hidden}
+#hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.pill{background:#fff;border-radius:30px;padding:8px 18px;font-weight:800;font-size:20px;box-shadow:0 3px 0 #0001}
+.ib{border:0;background:#fff;border-radius:50%;width:50px;height:50px;font-size:24px;cursor:pointer;box-shadow:0 3px 0 #0002}
+main{max-width:780px;margin:0 auto;padding:6px 14px 40px}
+.card{background:#fff;border-radius:28px;padding:18px;box-shadow:0 8px 0 #0001;text-align:center;animation:pop .4s}
+h1{font-size:clamp(34px,8vw,54px);margin:6px 0;color:var(--o);text-shadow:2px 2px 0 var(--y)}
+h2{font-size:clamp(22px,5vw,30px);margin:8px 0}
+.btn{font:inherit;font-weight:800;font-size:clamp(21px,5vw,28px);border:0;border-radius:22px;padding:14px 28px;min-height:64px;color:#fff;background:var(--g);box-shadow:0 6px 0 #1b6b3b;cursor:pointer;margin:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1b6b3b}
+.btn.o{background:var(--o);box-shadow:0 6px 0 #b85a1c}.btn.b{background:var(--b);box-shadow:0 6px 0 #1f6aa8}.btn.p{background:var(--p);box-shadow:0 6px 0 #6e3fa8}
+.btn.sm{font-size:18px;min-height:46px;padding:8px 18px}
+.hero{font-size:clamp(60px,18vw,110px);animation:bob 2.5s infinite}
+input{font:inherit;font-size:26px;padding:14px;border-radius:18px;border:4px solid var(--b);width:min(340px,92%);text-align:center;margin:10px}
+.mas{display:flex;align-items:center;justify-content:center;gap:8px}
+.mas>span{font-size:clamp(44px,12vw,70px)}
+.bub{background:#fff7d1;border:4px solid var(--y);border-radius:24px;padding:10px 16px;font-size:clamp(21px,5vw,30px);font-weight:800;flex:1}
+.grp{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;margin:12px 0}
+.it{position:relative;font-size:clamp(46px,12vw,66px);cursor:pointer;line-height:1.1;transition:.5s;user-select:none}
+.it b{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--b);color:#fff;font-size:22px;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.it.gone{opacity:.2;transform:scale(.7);filter:grayscale(1)}
+.it.gone::after{content:"✖";position:absolute;inset:0;color:var(--r);font-size:.9em;display:flex;align-items:center;justify-content:center}
+.pulse{animation:pls 1s 2}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:clamp(34px,10vw,56px);font-weight:800}
+.eq .grp{margin:0}.eq .sg{color:var(--o);font-size:1.2em}
+.q{display:inline-block;min-width:1.3em;border-bottom:6px dashed var(--o);color:var(--g)}
+.big{font-size:clamp(90px,28vw,150px);font-weight:800;color:var(--b);line-height:1.1}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.opt{font:inherit;font-weight:800;font-size:clamp(46px,13vw,76px);min-height:110px;border:5px solid transparent;border-radius:26px;color:#fff;cursor:pointer;box-shadow:0 6px 0 #0003}
+.opt:nth-child(1){background:var(--r)}.opt:nth-child(2){background:var(--b)}.opt:nth-child(3){background:var(--p)}
+.opt:disabled{opacity:.35}.opt.good{opacity:1;background:var(--g);border-color:#fff;outline:6px solid var(--y);animation:pop .5s}
+.opt.bad{animation:shake .4s}
+.node{display:flex;align-items:center;gap:14px;width:100%;background:#fff6d6;border:5px solid var(--y);border-radius:26px;padding:14px 18px;margin:12px 0;font:inherit;font-size:clamp(20px,5vw,26px);font-weight:800;cursor:pointer;text-align:right;color:var(--ink)}
+.node .ic{font-size:46px}.node.lock{background:#eee;border-color:#ccc;filter:grayscale(1);cursor:not-allowed}.node.done{background:#dff7e4;border-color:var(--g)}
+.bar{height:16px;background:#e6eef5;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),var(--o));transition:width .4s}
+.msg{border-radius:20px;padding:12px;font-size:clamp(20px,5vw,26px);font-weight:800;animation:pop .3s;margin-top:8px}
+.msg.g{background:#dff7e4;color:#1b6b3b}.msg.t{background:#fff0d6;color:#a35a00}.msg.s{background:#e3efff;color:#1f5a99}
+.msg .eq{font-size:clamp(30px,8vw,44px);margin-top:8px}
+.medal{display:inline-flex;width:110px;height:110px;border-radius:50%;align-items:center;justify-content:center;font-size:58px;background:radial-gradient(#fff3b0,#ffc83d);border:6px solid #ff8a3d;box-shadow:0 6px 0 #0002;margin:6px;animation:bob 2s infinite}
+.medal.off{filter:grayscale(1);opacity:.3;animation:none}
+.ov{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.ov .card{max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.lb{width:100%;border-collapse:collapse;font-size:22px}.lb td{padding:8px;border-bottom:2px dashed #ddd}
+.stat{display:inline-block;background:#f3f7ff;border-radius:16px;padding:10px 18px;margin:5px;font-weight:800;font-size:20px}
+.fall{position:fixed;top:-60px;font-size:36px;z-index:30;pointer-events:none;animation:fall linear forwards}
+details{text-align:right;margin-top:10px;font-size:17px}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pls{50%{transform:scale(1.25)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="hud"><div class="pill" id="sc">⭐ ٠</div><div><button class="ib" id="vb" onclick="togVoice()" title="الصوت">🗣️</button> <button class="ib" id="mb" onclick="togMus()" title="الموسيقى">🎵</button> <button class="ib" onclick="lbShow()" title="النتائج">🏆</button></div></div>
+<main id="m"></main>
+<script>
+const $=id=>document.getElementById(id),M=$('m');
+const D=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const W=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'];
+const IT={'🍎':'تفاحة','⚽':'كرة','🌸':'زهرة','🐟':'سمكة','🍌':'موزة','🐥':'كتكوت','⭐':'نجمة'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const S={id:0,name:'',st:[{},{},{},{}],badges:[],unlocked:1,ch:0,qi:0,att:0,log:[]};
+let voice=true,mus=false,mt,ac,qs=[],cc=0,tm;
+const tot=k=>S.st.reduce((a,s)=>a+(s[k]||0),0);
+
+/* صوت */
+function say(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices();u.lang='ar-SA';u.rate=.8;const v=vs.find(x=>/^ar[-_]SA/i.test(x.lang))||vs.find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function A(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,ty,v,at){const a=A();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(at||0);o.type=ty||'sine';o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(v||.1,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}
+function clap(){const a=A();if(!a)return;for(let k=0;k<7;k++){const b=a.createBuffer(1,2200,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.15;s.connect(g);g.connect(a.destination);s.start(a.currentTime+k*.11)}}
+function sfx(k){if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.09));clap()}else if(k==='no')tone(300,.35,'sine',.08);else if(k==='win'){[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.12,i*.14));clap()}}
+function togMus(){mus=!mus;$('mb').textContent=mus?'🎶':'🎵';$('mb').style.opacity=mus?1:.55;clearInterval(mt);if(mus){const sc=[262,294,330,392,440,523];A();mt=setInterval(()=>tone(sc[Math.random()*6|0],1.2,'sine',.035),700)}}
+function togVoice(){voice=!voice;$('vb').style.opacity=voice?1:.45;if(!voice&&window.speechSynthesis)speechSynthesis.cancel()}
+$('mb').style.opacity=.55;
+function rain(arr,n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fall';e.textContent=arr[i%arr.length];e.style.left=Math.random()*95+'vw';e.style.animationDuration=(2.5+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+
+/* تخزين */
+function lbGet(){try{return JSON.parse(localStorage.getItem('kanz_lb')||'[]')}catch(e){return[]}}
+function lbSave(){try{const l=lbGet().filter(r=>r.id!==S.id);l.push({id:S.id,n:S.name,s:tot('pts'),ok:tot('ok'),bad:tot('bad'),d:new Date().toLocaleDateString('ar-EG'),log:S.log.slice(0,40)});l.sort((a,b)=>b.s-a.s);localStorage.setItem('kanz_lb',JSON.stringify(l.slice(0,20)))}catch(e){}}
+function lbHtml(){const l=lbGet().slice(0,6);return l.length?`<table class="lb">${l.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||D(i+1)}</td><td>${esc(r.n)}</td><td>⭐ ${D(r.s)}</td></tr>`).join('')}</table>`:'<p>لا توجد نتائج بعد</p>'}
+function modal(h){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card">${h}<button class="btn o" onclick="this.closest('.ov').remove()">حسنا ✔</button></div>`;document.body.appendChild(d)}
+function lbShow(){modal('<h2>🏆 النتائج</h2>'+lbHtml())}
+function help(){modal('<h2>📖 كيف نلعب؟</h2><p style="font-size:24px;line-height:2;text-align:right">👂 اضغط 🔊 لتسمع السؤال.<br>👆 اضغط على الإجابة الصحيحة.<br>⭐ كل إجابة صحيحة = ١٠ نجوم.<br>🏅 أكمل المرحلة واحصل على شارة!<br>🙂 لا يوجد وقت ولا استعجال.</p>')}
+
+/* شاشات */
+function home(){$('sc').textContent='⭐ ٠';M.innerHTML=`<div class="card"><h1>كنز الأرقام</h1><h2>أبطال الحساب</h2><div class="hero">👦💰👧</div><div style="font-size:40px;font-weight:800;color:var(--p)">١ ٢ ٣ ٤ ٥</div><button class="btn" onclick="nameScr()">🚀 ابدأ المغامرة</button><button class="btn b" onclick="help()">📖 تعليمات اللعبة</button></div>`}
+function nameScr(){let n='';try{n=localStorage.getItem('kanz_name')||''}catch(e){}M.innerHTML=`<div class="card"><div class="mas"><span>👦</span><div class="bub">ما اسمك؟</div><span>👧</span></div><input id="nm" maxlength="14" value="${esc(n)}" placeholder="اكتب اسمك"><br><button class="btn" onclick="go()">هيا بنا 🎈</button></div>`;say('ما اسمك؟ اكتب اسمك')}
+function go(){const v=$('nm').value.trim();if(!v){$('nm').style.borderColor='#ef5b5b';say('اكتب اسمك أولا');return}try{localStorage.setItem('kanz_name',v)}catch(e){}Object.assign(S,{id:Date.now(),name:v,st:[{},{},{},{}],badges:[],unlocked:1,log:[]});A();say('أهلا يا '+v+'. اختر مرحلة');map()}
+const CH=[{n:'صياد الأرقام',i:'🎯',d:'نتعرف على الأرقام'},{n:'مغامرة العد',i:'🧺',d:'نعد معا'},{n:'عالم الجمع',i:'➕',d:'نجمع'},{n:'مغامرة الطرح',i:'➖',d:'نطرح'}];
+function upd(){$('sc').textContent='⭐ '+D(tot('pts'))}
+function map(){upd();M.innerHTML=`<div class="card"><h2>🗺️ أهلا يا ${esc(S.name)}</h2>${CH.map((c,i)=>{const st=S.badges.includes(i)?'done':i<S.unlocked?'':'lock';return`<button class="node ${st}" onclick="openCh(${i})"><span class="ic">${c.i}</span><span>${c.n}<br><small>${c.d}</small></span><span style="margin-right:auto;font-size:34px">${st==='done'?'✅':st==='lock'?'🔒':'▶️'}</span></button>`}).join('')}${S.badges.length?'<p style="font-size:18px">اضغط على مرحلة أنهيتها إذا أردت التدريب مرة أخرى</p>':''}</div>`}
+function openCh(i){if(i>=S.unlocked){say('أكمل المرحلة السابقة أولا');sfx('no');return}S.ch=i;S.qi=0;S.st[i]={pts:0,ok:0,bad:0};S.log=S.log.filter(l=>l.c!==i);qs=mk(i);upd();show()}
+
+/* الأسئلة */
+const near=(a,lo,hi)=>sh(sh([a-2,a-1,a+1,a+2].filter(x=>x>=lo&&x<=hi&&x!==a)).slice(0,2).concat(a));
+const grp=(n,e,c)=>`<span class="grp">${Array(n).fill(`<span class="it${c?' '+c:''}">${e}</span>`).join('')}</span>`;
+const nb=(n,e)=>`<span class="grp">${Array.from({length:n},(_,i)=>`<span class="it">${e}<b>${D(i+1)}</b></span>`).join('')}</span>`;
+function mk(i){
+ if(i===0)return [['m',2,1,5],['f',3,1,5],['h',5,1,5],['f',1,1,5],['m',7,6,10],['f',9,6,10],['h',6,6,10],['h',10,6,10]].map(([t,n,lo,hi])=>{
+  const o=sh([n,...sh(Array.from({length:hi-lo+1},(_,k)=>lo+k).filter(x=>x!==n)).slice(0,2)]);
+  const top=t==='m'?`<div class="big">${D(n)}</div>`:t==='h'?`<button class="btn o" onclick="say('الرقم '+W[${n}])">🔊 اسمع الرقم</button>`:'';
+  return{k:'n',p:t==='m'?'اختر نفس الرقم':t==='h'?'استمع واختر الرقم':`أين الرقم ${D(n)}؟`,say:t==='m'?'اختر نفس الرقم':t==='h'?'استمع إلى الرقم. '+W[n]+'. ثم اختر الرقم':'أين الرقم '+W[n]+'؟',au:t==='h'?'الرقم '+W[n]:'',top,opts:o.map(x=>[x,D(x)]),a:n,ht:'انظر جيدا وحاول مرة أخرى',ex:`<div class="big">${D(n)}</div>${'⭐'.repeat(n)}`,exs:'هذا هو الرقم '+W[n]}});
+ if(i===1)return [[3,'🍎'],[5,'⚽'],[4,'🌸'],[2,'🐟'],[6,'🍌'],[8,'🐥']].map(([n,e])=>({k:'c',p:`كم ${IT[e]} ترى؟`,say:`كم ${IT[e]} ترى؟ اضغط على كل واحدة وعدها`,top:`<div class="grp">${Array(n).fill(`<span class="it" onclick="cnt(this)">${e}</span>`).join('')}</div><button class="btn sm b" onclick="rc()">↺ عد من جديد</button>`,opts:near(n,1,10).map(x=>[x,D(x)]),a:n,ht:'اضغط على كل واحدة وعدها',ex:'',exs:'العدد '+W[n]}));
+ if(i===2)return [[1,1,'🍎'],[2,1,'🍎'],[2,2,'⚽'],[3,2,'🌸'],[4,3,'🍌'],[5,3,'⭐']].map(([a,b,e])=>({k:'a',p:'كم المجموع؟',say:`ما ناتج ${W[a]} زائد ${W[b]}؟`,top:`<div class="eq">${grp(a,e)}<span class="sg">+</span>${grp(b,e)}<span class="sg">=</span><span class="q" id="qm">؟</span></div>`,opts:near(a+b,1,10).map(x=>[x,D(x)]),a:a+b,ht:'عد كل الأشياء معا',ex:`${nb(a+b,e)}<div class="eq">${D(a)} + ${D(b)} = ${D(a+b)}</div>`,exs:`${W[a]} زائد ${W[b]} يساوي ${W[a+b]}`}));
+ return [[3,1,'🍎'],[4,2,'⚽'],[5,2,'⭐'],[3,2,'🍌'],[5,3,'🌸'],[6,2,'🐟']].map(([n,k,e])=>({k:'s',n,kk:k,p:'كم بقي؟',say:`كان هناك ${W[n]}. وأُخذ ${W[k]}. كم بقي؟`,top:`<div class="grp" id="sg">${Array.from({length:n},(_,j)=>`<span class="it" data-g="${j>=n-k?1:0}">${e}</span>`).join('')}</div><button class="btn sm b" onclick="anim()">↺ شاهد مرة أخرى</button><div class="eq">${D(n)} − ${D(k)} = <span class="q" id="qm">؟</span></div>`,opts:near(n-k,1,10).map(x=>[x,D(x)]),a:n-k,ht:'عد ما تبقى فقط',ex:`${nb(n-k,e)}<div class="eq">${D(n)} − ${D(k)} = ${D(n-k)}</div>`,exs:`${W[n]} ناقص ${W[k]} يساوي ${W[n-k]}`}))}
+function cnt(el,silent){if(el.dataset.c)return;cc++;el.dataset.c=cc;el.insertAdjacentHTML('beforeend',`<b>${D(cc)}</b>`);if(!silent){tone(500+cc*40,.15,'sine',.1);say(W[cc])}}
+function rc(){cc=0;document.querySelectorAll('.it[data-c]').forEach(e=>{delete e.dataset.c;e.querySelector('b').remove()})}
+function anim(){clearTimeout(tm);const g=[...document.querySelectorAll('#sg .it')];g.forEach(e=>e.classList.remove('gone'));tm=setTimeout(()=>g.forEach((e,j)=>{if(e.dataset.g==='1')setTimeout(()=>{e.classList.add('gone');tone(300,.12,'sine',.08)},j*350)}),1100)}
+function show(){clearTimeout(tm);cc=0;S.att=0;const c=CH[S.ch],q=qs[S.qi];
+ M.innerHTML=`<div class="card"><small style="font-size:18px;font-weight:800">${c.i} ${c.n}</small><div class="bar"><i style="width:${S.qi/qs.length*100}%"></i></div><div class="mas"><span>👦</span><div class="bub">${q.p} <button class="ib" onclick="hear()">🔊</button></div><span>👧</span></div>${q.top||''}<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" onclick="pick(${i})">${o[1]}</button>`).join('')}</div><div id="fb"></div></div>`;
+ if(q.k==='s')anim();say(q.say)}
+function hear(){const q=qs[S.qi];say(q.say)}
+function fb(c,t,x){$('fb').innerHTML=`<div class="msg ${c}">${t}${x||''}</div>`}
+function fin(){document.querySelectorAll('.opt').forEach(b=>b.disabled=true);const last=S.qi===qs.length-1;$('fb').insertAdjacentHTML('beforeend',`<button class="btn o" onclick="next()">${last?'أنهينا 🎉':'التالي ⬅️'}</button>`)}
+function pick(i){const q=qs[S.qi],o=q.opts[i],b=document.querySelector(`.opt[data-i="${i}"]`),s=S.st[S.ch];
+ if(o[0]===q.a){s.pts+=10;s.ok++;upd();b.classList.add('good');const m=$('qm');if(m)m.textContent=D(q.a);sfx('ok');rain(['⭐','✨','🌟'],18);fb('g','✔ ممتاز، إجابة صحيحة','<div style="font-size:.8em">+١٠ ⭐</div>');say('ممتاز، إجابة صحيحة');fin();return}
+ s.bad++;S.att++;S.log.push({c:S.ch,q:CH[S.ch].n+' — '+q.p+' ← اختار '+o[1]});sfx('no');b.classList.add('bad');b.disabled=true;
+ if(S.att<2){document.querySelectorAll('.it').forEach(e=>e.classList.add('pulse'));fb('t','🤔 حاول مرة أخرى، أنت تقدر',`<div style="font-size:.8em">💡 ${q.ht}</div>`);say('حاول مرة أخرى، أنت تقدر. '+q.ht)}
+ else{document.querySelectorAll('.opt').forEach((x,k)=>{if(q.opts[k][0]===q.a)x.classList.add('good')});if(q.k==='c'){[...document.querySelectorAll('.it')].forEach(e=>cnt(e,true))}const m=$('qm');if(m)m.textContent=D(q.a);fb('s','💡 انظر معي',q.ex);say('انظر معي. '+q.exs);fin()}}
+function next(){if(S.qi<qs.length-1){S.qi++;show()}else finish()}
+const BD=['🎯','🧺','🌟','👑'];
+function finish(){const c=CH[S.ch];if(!S.badges.includes(S.ch))S.badges.push(S.ch);S.unlocked=Math.max(S.unlocked,S.ch+2);sfx('win');rain(['🎈','⭐','🎊'],28);say('أحسنت! أنت بطل رائع. حصلت على شارة '+c.n);
+ const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="medal">${BD[S.ch]}</div><h2>🏅 شارة «${c.n}»</h2><p style="font-size:24px;font-weight:800">أحسنت! أنت بطل رائع</p><button class="btn" id="gb">${S.badges.length===4?'شاهد النتيجة 🏆':'نتابع 🗺️'}</button></div>`;document.body.appendChild(d);
+ $('gb').onclick=()=>{d.remove();S.badges.length===4?endScr():map()}}
+function endScr(){lbSave();upd();const bl=S.log.length?`<details><summary>📋 متابعة الأداء (للمعلم)</summary><ul>${S.log.map(l=>`<li>${esc(l.q)}</li>`).join('')}</ul></details>`:'';
+ M.innerHTML=`<div class="card"><div class="hero">👦🏆👧</div><h1>مبروك! أنت بطل الأرقام</h1><h2>${esc(S.name)}</h2><span class="stat">⭐ النقاط: ${D(tot('pts'))}</span><span class="stat">✔ صحيحة: ${D(tot('ok'))}</span><span class="stat">✖ محاولات خاطئة: ${D(tot('bad'))}</span><div>${BD.map((b,i)=>`<span class="medal ${S.badges.includes(i)?'':'off'}">${b}</span>`).join('')}</div><button class="btn" onclick="map()">🗺️ تدريب على المراحل</button><button class="btn o" onclick="home()">🔁 إعادة اللعب</button><h2>🏆 النتائج</h2>${lbHtml()}${bl}</div>`;
+ setTimeout(()=>{rain(['🎈','⭐','🎉','🌟'],40);say('مبروك يا '+S.name+'! أنت بطل الأرقام')},300)}
+home();
+</script>
+</body>
+</html>
